@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanveer Khan – Software Engineer (Angular, .NET)</title>
+<meta name="description" content="Tanveer Khan is a Software Engineer in Jaipur, India with 7+ years of experience building enterprise SaaS applications with Angular, TypeScript, C# and .NET.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#16213A; --muted:#55627A; --line:#D9DFE8;
+  --accent:#0B6E8A; --accent-ink:#FFFFFF; --code-bg:#13213A; --code-ink:#DCE6F5; --code-key:#7CC4D9; --code-str:#B5E0A0; --code-ok:#6FD39A;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1624; --surface:#16203366; --ink:#E7ECF5; --muted:#9AA7BE; --line:#26324A;
+    --accent:#5CC1DB; --accent-ink:#0F1624; --code-bg:#0A1120;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1624; --surface:#16203366; --ink:#E7ECF5; --muted:#9AA7BE; --line:#26324A;
+  --accent:#5CC1DB; --accent-ink:#0F1624; --code-bg:#0A1120;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--head);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+nav a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 13px var(--body);cursor:pointer}
+@media(max-width:720px){nav a.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.025em;margin:0 0 18px}
+.role{font-family:var(--head);font-weight:500;font-size:clamp(20px,2.6vw,26px);color:var(--accent);margin:0 0 18px}
+.lede{max-width:34em;color:var(--muted);margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+pre.resp{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:20px 22px;font:400 14px/1.7 var(--mono);overflow-x:auto;border:1px solid var(--line)}
+.resp .req{color:#9FB0CC}
+.resp .ok{color:var(--code-ok);font-weight:500}
+.resp .k{color:var(--code-key)}
+.resp .s{color:var(--code-str)}
+@media(prefers-reduced-motion:no-preference){
+  pre.resp{animation:rise .7s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-top:44px}}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.015em;margin:0 0 28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+
+/* skills */
+.skill{margin:0 0 4px}
+.skill dt{font-weight:600;margin-top:14px}
+.skill dd{margin:2px 0 0;color:var(--muted)}
+
+/* experience timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.timeline>li{position:relative;padding:0 0 36px 20px}
+.timeline>li::before{content:"";position:absolute;left:-30px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline h3{font-family:var(--head);font-size:21px;margin:0}
+.timeline .where{color:var(--muted);font-size:15px;margin:2px 0 10px}
+.timeline ul{margin:0;padding-left:20px}
+.timeline li li{margin:5px 0}
+
+/* projects */
+.proj{padding:22px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3{font-family:var(--head);font-size:22px;margin:0 0 4px}
+.proj p{margin:6px 0 10px;max-width:46em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{font-size:13.5px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.note{color:var(--muted);font-size:15px}
+
+/* contact */
+.contact p{max-width:36em;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+footer{padding:28px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Tanveer Khan</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#experience">Experience</a>
+      <a class="hide-sm" href="#projects">Projects</a>
+      <a class="hide-sm" href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Tanveer Khan</h1>
+      <p class="role">Software Engineer (Angular, .NET)</p>
+      <p class="lede">I build enterprise SaaS applications with Angular, TypeScript, C# and .NET. Over 7 years I have worked on multi-tenant platforms, real-time features and fast, reliable APIs for global customers.</p>
+      <div class="cta">
+        <a class="btn primary" href="Tanveer_Khan_Software_Engineer_Resume.pdf" download>Download resume</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <pre class="resp" aria-label="Summary of Tanveer Khan shown as an API response"><span class="req">GET /engineers/tanveer-khan</span>
+<span class="ok">200 OK</span>
+{
+  <span class="k">"role"</span>: <span class="s">"Software Engineer"</span>,
+  <span class="k">"experience"</span>: <span class="s">"7+ years"</span>,
+  <span class="k">"stack"</span>: [<span class="s">"Angular"</span>, <span class="s">"TypeScript"</span>,
+            <span class="s">"C#"</span>, <span class="s">".NET"</span>],
+  <span class="k">"cloud"</span>: [<span class="s">"Azure"</span>, <span class="s">"GitHub Actions"</span>],
+  <span class="k">"location"</span>: <span class="s">"Jaipur, India"</span>,
+  <span class="k">"availability"</span>: <span class="s">"Immediate joiner"</span>
+}</pre>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <h3>Software Engineer, Momentus Technology</h3>
+        <p class="where">March 2023 to October 2026 · Remote · Enterprise SaaS for global event, venue and resource management</p>
+        <ul>
+          <li>Built core modules for the WeTrack and Momentus Enterprise platforms with Angular, TypeScript and .NET Web API.</li>
+          <li>Developed backend services and real-time data sync with C#, ASP.NET Web API and SignalR in multi-tenant environments.</li>
+          <li>Led the technical integration of the Risk Manager platform into WeTrack.</li>
+          <li>Cut average API response times by 15% through refactoring and SQL query optimization.</li>
+          <li>Used GitHub Copilot and Claude AI daily, reducing feature development time by 25–30%.</li>
+          <li>Worked with CI/CD pipelines (GitHub Actions) and Azure-hosted environments.</li>
+          <li>Delivered 15+ major production features in cross-functional Scrum teams.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Software Engineer, Neerja Softwares Pvt. Ltd</h3>
+        <p class="where">January 2022 to March 2023 · Jaipur · Enterprise HR and benefits software</p>
+        <ul>
+          <li>Built and scaled core modules of the BerniePortal HRIS platform with Laravel, Vue.js and MySQL.</li>
+          <li>Designed two-way Salesforce workflow integrations that removed manual admin work.</li>
+          <li>Improved performance with indexing and query tuning.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Freelance Software Engineer</h3>
+        <p class="where">October 2021 to December 2021 · Remote · Clients in Dubai</p>
+        <ul>
+          <li>Built Pro4You, a full-stack web application, from scratch to production.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Junior Web Developer, Alphabet Technology</h3>
+        <p class="where">January 2019 to October 2021 · Jaipur · Web development agency</p>
+        <ul>
+          <li>Built and maintained commercial web applications with PHP, Laravel, Vue.js and MySQL.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="proj">
+      <h3>WeTrack and Momentus Enterprise</h3>
+      <p>Multi-tenant SaaS platforms used by enterprise customers to manage events, venues and resources. I built core modules end to end, from Angular screens to .NET APIs and real-time updates.</p>
+      <ul class="tags"><li>Angular</li><li>TypeScript</li><li>C#</li><li>.NET Web API</li><li>SignalR</li><li>SQL Server</li></ul>
+    </div>
+    <div class="proj">
+      <h3>Risk Manager integration</h3>
+      <p>Merged the Risk Manager platform into WeTrack so customers can track incidents in one place instead of two.</p>
+      <ul class="tags"><li>System integration</li><li>.NET</li><li>Angular</li></ul>
+    </div>
+    <div class="proj">
+      <h3>Pro4You</h3>
+      <p>A full-stack web application built from scratch and deployed to production for clients in the UAE, with secure sign-in, REST APIs and a mobile-first interface.</p>
+      <ul class="tags"><li>Full-stack</li><li>REST APIs</li><li>Authentication</li><li>Responsive UI</li></ul>
+      <!-- Add a live link here when you have one: <p><a href="https://...">View project</a></p> -->
+    </div>
+    <div class="proj">
+      <h3>BerniePortal HRIS</h3>
+      <p>Core modules of an HR and benefits platform, including automated two-way workflows with Salesforce.</p>
+      <ul class="tags"><li>Laravel</li><li>Vue.js</li><li>MySQL</li><li>Salesforce</li></ul>
+    </div>
+    <p class="note">More code samples are on <a href="https://github.com/tanveerkhan-wd">GitHub</a>. Some company work is confidential, so details are kept general.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skill grid2">
+      <div><dt>Frontend</dt><dd>Angular, TypeScript, JavaScript, RxJS, Angular Material, Tailwind CSS, SCSS, HTML5</dd></div>
+      <div><dt>Backend</dt><dd>C#, .NET Core, ASP.NET Web API, SignalR, REST APIs, Microservices, Entity Framework</dd></div>
+      <div><dt>Cloud and DevOps</dt><dd>Microsoft Azure, Azure DevOps, CI/CD, GitHub Actions, Docker, Git</dd></div>
+      <div><dt>Databases</dt><dd>SQL Server, PostgreSQL, MySQL, MongoDB, Redis</dd></div>
+      <div><dt>Testing</dt><dd>Playwright, Cypress, Jest, xUnit, unit and end-to-end testing</dd></div>
+      <div><dt>Ways of working</dt><dd>Clean Architecture, Agile and Scrum (Certified ScrumMaster), Postman, Swagger, JIRA, GitHub Copilot, Claude AI</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="grid2">
+      <div><strong>Master of Computer Applications</strong><br><span class="note">University of Rajasthan, Jaipur · 2016 to 2019</span></div>
+      <div><strong>Bachelor of Computer Applications</strong><br><span class="note">Jaipur National University, Jaipur · 2013 to 2016</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let’s work together</h2>
+    <p>I am available for full-time roles, contracts and freelance projects, and I can start immediately. Send me a short note about what you need and I will reply within a day.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:tanveerkhan.webdeveloper@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/tanveer-khan-wd" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/tanveerkhan-wd" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Tanveer Khan · Jaipur, India</div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  btn.addEventListener('click',function(){
+    var dark = root.getAttribute('data-theme')==='dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
