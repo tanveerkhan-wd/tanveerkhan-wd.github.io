@@ -494,41 +494,345 @@
     /* ==================== ABOUT ==================== */
     .about__grid {
       display: grid;
-      grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 320px);
-      gap: 24px; align-items: stretch;
+      grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
     }
-    .about__card { padding: 22px; text-align: center; }
+
+    /* Profile Card (Left Column) */
+    .about__card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+    }
+    .about__card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--cyan));
+    }
+    .about__card::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
     .about__portrait {
-      border-radius: 14px; overflow: hidden; aspect-ratio: 1/1; margin-bottom: 18px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.8;
       background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
-    .about__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-    .about__card-body h3 { font-family: var(--font-head); font-size: 1.35rem; margin-bottom: 4px; }
-    .about__card-body p { color: var(--ink-muted); margin-bottom: 14px; }
-    .about__socials { display: flex; justify-content: center; gap: 10px; }
+    .about__portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 24%;
+      transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+    }
+    .about__card:hover .about__portrait img {
+      transform: scale(1.03);
+    }
+    .about__status {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(167, 243, 208, 0.95);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      font-size: 12px;
+      font-weight: 700;
+      color: #047857;
+    }
+    .about__card-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 16px;
+      text-align: left;
+    }
+    .about__identity h3 {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .about__identity p {
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    .about__meta {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--line-soft);
+    }
+    .about__meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    .about__meta-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      color: var(--blue);
+    }
+    .about__meta-icon .icon {
+      width: 15px;
+      height: 15px;
+    }
+    .about__card-actions {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .about__socials {
+      display: flex;
+      gap: 8px;
+    }
     .about__socials a {
-      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-      background: #F8FAFC; border: 1px solid var(--line); color: var(--ink-muted); transition: all var(--transition);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      transition: all var(--transition);
     }
-    .about__socials a:hover { color: var(--blue); border-color: #BFDBFE; background: #EFF6FF; transform: translateY(-2px); }
-    .about__bio { padding: 34px; display: flex; flex-direction: column; gap: 16px; }
+    .about__socials a:hover {
+      color: var(--blue);
+      border-color: #BFDBFE;
+      background: #EFF6FF;
+      transform: translateY(-2px);
+    }
+    .about__socials .icon {
+      width: 18px;
+      height: 18px;
+    }
+    .about__resume-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+    .about__resume-link:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+    }
+    .about__resume-link .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Right Column (Bio + Facts) */
+    .about__main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .about__bio {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+    .about__bio::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple), var(--blue), var(--cyan));
+    }
+    .about__bio::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about__bio-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
     .about__bio-icon {
-      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #EFF6FF, #F5F3FF); color: var(--purple);
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+      border: 1px solid #E0E7FF;
+      color: var(--purple);
     }
-    .about__bio h3 { font-family: var(--font-head); font-size: 1.6rem; line-height: 1.25; }
-    .about__bio p { color: var(--ink-muted); line-height: 1.85; }
-    .about__focus { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
-    .about__focus strong { display: block; margin-bottom: 10px; font-size: 14px; }
-    .about__focus ul { display: grid; gap: 10px; }
-    .about__focus li { display: flex; align-items: flex-start; gap: 10px; color: var(--ink-muted); font-size: 14px; }
-    .about__focus .icon { width: 18px; height: 18px; color: var(--green); margin-top: 2px; }
+    .about__bio-icon .icon {
+      width: 26px;
+      height: 26px;
+    }
+    .about__bio-kicker {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 3px;
+    }
+    .about__bio h3 {
+      font-family: var(--font-head);
+      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .about__bio-copy {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+    }
+    .about__bio-copy p {
+      color: var(--ink-muted);
+      line-height: 1.8;
+      font-size: 15.5px;
+    }
+    .about__bio-copy strong {
+      color: var(--ink);
+    }
+    .about__focus {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .about__focus-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .about__focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .about__focus-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F8FAFF;
+      border: 1px solid #E2E8F0;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .about__focus-item:hover {
+      background: #FFFFFF;
+      border-color: #BFDBFE;
+      transform: translateY(-2px);
+    }
+    .about__focus-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: #ECFDF5;
+      color: var(--green);
+      border: 1px solid #A7F3D0;
+      margin-top: 1px;
+    }
+    .about__focus-check .icon {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Fact Cards (2x2 Grid) */
     .about__facts {
       display: grid;
-      grid-template-columns: 1fr;
-      grid-template-rows: repeat(4, 1fr);
-      gap: 14px;
-      height: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
     .fact-card {
       position: relative;
@@ -593,9 +897,9 @@
     }
     .fact-card__value {
       font-family: var(--font-head);
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.15;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       background: linear-gradient(135deg, var(--ink) 15%, var(--fact) 100%);
@@ -604,6 +908,12 @@
       color: transparent;
       display: inline-block;
       width: fit-content;
+    }
+    .fact-card__unit {
+      font-size: 0.65em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-left: 2px;
     }
     .fact-card__label {
       font-size: 13.5px;
@@ -742,20 +1052,21 @@
     .btn[aria-disabled="true"]:hover { transform: none; filter: none; }
 
     @media (max-width: 1180px) {
-      .about__grid { grid-template-columns: 1fr 1fr; }
-      .about__facts {
-        grid-column: span 2;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: auto;
-        gap: 16px;
-        height: auto;
-      }
+      .about__grid { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+      .about__focus-grid { grid-template-columns: 1fr; }
       .skill-grid { grid-template-columns: repeat(5, 1fr); }
       .service-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 980px) {
       .about__grid { grid-template-columns: 1fr; }
-      .about__facts { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about__card {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+      }
+      .about__portrait { aspect-ratio: 1 / 1; }
+      .about__focus-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .skill-grid { grid-template-columns: repeat(4, 1fr); }
       .stack-grid { grid-template-columns: 1fr; }
       .service-grid { grid-template-columns: repeat(2, 1fr); }
@@ -763,6 +1074,10 @@
       .timeline__top { flex-direction: column; }
     }
     @media (max-width: 700px) {
+      .about__card { grid-template-columns: 1fr; padding: 20px; }
+      .about__portrait { aspect-ratio: 4 / 3.4; }
+      .about__bio { padding: 24px 20px; }
+      .about__focus-grid { grid-template-columns: 1fr; }
       .about__facts { grid-template-columns: 1fr; gap: 12px; }
       .fact-card { padding: 16px 18px; }
       .skill-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -1068,62 +1383,103 @@
           <article class="about__card card reveal">
             <div class="about__portrait">
               <img src="profile.jpg" alt="Tanveer Khan" width="520" height="520" loading="lazy" decoding="async">
+              <span class="about__status"><span class="pill__dot" aria-hidden="true"></span>Open to Work</span>
             </div>
             <div class="about__card-body">
-              <h3>Tanveer Khan</h3>
-              <p>Software Engineer</p>
-              <div class="about__socials">
-                <a href="https://github.com/tanveerkhan-wd" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
-                <a href="https://www.linkedin.com/in/tanveer-khan-wd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-                <a href="mailto:tanveerkhan.webdeveloper@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+              <div class="about__identity">
+                <h3>Tanveer Khan</h3>
+                <p>Software Engineer &middot; Full Stack</p>
               </div>
-            </div>
-          </article>
-
-          <article class="about__bio card reveal reveal-delay-1">
-            <div class="about__bio-icon" aria-hidden="true"><svg class="icon icon--xl"><use href="#i-sparkle"/></svg></div>
-            <h3>Building software that earns trust</h3>
-            <p>Over the last seven years I have worked across the full stack — early agency work in PHP/Laravel, enterprise HR platforms, freelance delivery for global clients, and large multi-tenant SaaS products used around the world.</p>
-            <p>My sweet spot is the intersection of <strong>clean architecture</strong>, <strong>fast APIs</strong>, and <strong>thoughtful interfaces</strong>. I also use GitHub Copilot, Claude and ChatGPT daily to compress feedback loops while keeping code review, testing and security front and centre.</p>
-            <div class="about__focus">
-              <strong>Current focus</strong>
-              <ul>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Enterprise Angular + .NET platforms</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> AI-assisted development workflows</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Performance, real-time sync and clean architecture</li>
+              <ul class="about__meta" aria-label="Profile highlights">
+                <li class="about__meta-item">
+                  <span class="about__meta-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+                  <span>Remote &middot; Any location worldwide</span>
+                </li>
+                <li class="about__meta-item">
+                  <span class="about__meta-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+                  <span>Angular, .NET, PHP &amp; Laravel</span>
+                </li>
+                <li class="about__meta-item">
+                  <span class="about__meta-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+                  <span>AI-assisted engineering workflows</span>
+                </li>
               </ul>
+              <div class="about__card-actions">
+                <div class="about__socials">
+                  <a href="https://github.com/tanveerkhan-wd" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+                  <a href="https://www.linkedin.com/in/tanveer-khan-wd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                  <a href="mailto:tanveerkhan.webdeveloper@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+                </div>
+                <a class="about__resume-link" href="Tanveer_Khan_Software_Engineer_Resume.pdf" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+                  <span>Resume</span>
+                </a>
+              </div>
             </div>
           </article>
 
-          <div class="about__facts reveal reveal-delay-1">
-            <article class="fact-card card" style="--fact:#2563EB;--fact-2:#06B6D4">
-              <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
-              <div class="fact-card__body">
-                <strong class="fact-card__value"><span class="counter" data-count="7">0</span>+</strong>
-                <span class="fact-card__label">Years experience</span>
+          <div class="about__main">
+            <article class="about__bio card reveal reveal-delay-1">
+              <div class="about__bio-head">
+                <div class="about__bio-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></div>
+                <div>
+                  <span class="about__bio-kicker">Philosophy &amp; Craft</span>
+                  <h3>Building software that earns trust</h3>
+                </div>
+              </div>
+              <div class="about__bio-copy">
+                <p>Over the last seven years I have worked across the full stack — early agency work in PHP/Laravel, enterprise HR platforms, freelance delivery for global clients, and large multi-tenant SaaS products used around the world.</p>
+                <p>My sweet spot is the intersection of <strong>clean architecture</strong>, <strong>fast APIs</strong>, and <strong>thoughtful interfaces</strong>. I also use GitHub Copilot, Claude and ChatGPT daily to compress feedback loops while keeping code review, testing and security front and centre.</p>
+              </div>
+              <div class="about__focus">
+                <strong class="about__focus-title">Current focus</strong>
+                <ul class="about__focus-grid">
+                  <li class="about__focus-item">
+                    <span class="about__focus-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                    <span>Enterprise Angular + .NET platforms</span>
+                  </li>
+                  <li class="about__focus-item">
+                    <span class="about__focus-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                    <span>AI-assisted development workflows</span>
+                  </li>
+                  <li class="about__focus-item">
+                    <span class="about__focus-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                    <span>Performance, real-time sync &amp; clean architecture</span>
+                  </li>
+                </ul>
               </div>
             </article>
-            <article class="fact-card card" style="--fact:#7C3AED;--fact-2:#EC4899">
-              <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
-              <div class="fact-card__body">
-                <strong class="fact-card__value"><span class="counter" data-count="25">0</span>+</strong>
-                <span class="fact-card__label">Public repositories</span>
-              </div>
-            </article>
-            <article class="fact-card card" style="--fact:#0891B2;--fact-2:#3B82F6">
-              <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-rocket"/></svg></span>
-              <div class="fact-card__body">
-                <strong class="fact-card__value"><span class="counter" data-count="15">0</span>+</strong>
-                <span class="fact-card__label">Production features</span>
-              </div>
-            </article>
-            <article class="fact-card card" style="--fact:#059669;--fact-2:#14B8A6">
-              <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
-              <div class="fact-card__body">
-                <strong class="fact-card__value">2</strong>
-                <span class="fact-card__label">Global client experience (India &amp; abroad)</span>
-              </div>
-            </article>
+
+            <div class="about__facts reveal reveal-delay-2">
+              <article class="fact-card card" style="--fact:#2563EB;--fact-2:#06B6D4">
+                <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+                <div class="fact-card__body">
+                  <strong class="fact-card__value"><span class="counter" data-count="7">0</span>+</strong>
+                  <span class="fact-card__label">Years experience</span>
+                </div>
+              </article>
+              <article class="fact-card card" style="--fact:#7C3AED;--fact-2:#EC4899">
+                <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+                <div class="fact-card__body">
+                  <strong class="fact-card__value"><span class="counter" data-count="25">0</span>+</strong>
+                  <span class="fact-card__label">Public repositories</span>
+                </div>
+              </article>
+              <article class="fact-card card" style="--fact:#0891B2;--fact-2:#3B82F6">
+                <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-rocket"/></svg></span>
+                <div class="fact-card__body">
+                  <strong class="fact-card__value"><span class="counter" data-count="15">0</span>+</strong>
+                  <span class="fact-card__label">Production features</span>
+                </div>
+              </article>
+              <article class="fact-card card" style="--fact:#059669;--fact-2:#14B8A6">
+                <span class="fact-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
+                <div class="fact-card__body">
+                  <strong class="fact-card__value"><span class="counter" data-count="2">0</span> <span class="fact-card__unit">Regions</span></strong>
+                  <span class="fact-card__label">Global client experience (India &amp; abroad)</span>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
